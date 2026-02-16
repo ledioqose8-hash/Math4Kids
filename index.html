@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<title>Math4Kids – Ndihmë për Mendjen e Vogël</title>
+
+<style>
+body{font-family:Arial;margin:0;background:linear-gradient(#d0f4de,#fef9c3);text-align:center;}
+header{background:#2e7d32;color:white;padding:15px;font-size:26px;}
+nav{background:#222;padding:10px;}
+nav button{padding:10px;margin:5px;background:#4caf50;color:white;border:none;border-radius:6px;cursor:pointer;}
+.section{display:none;padding:20px;}
+.active{display:block;}
+.card{background:white;padding:20px;border-radius:15px;width:420px;margin:20px auto;box-shadow:0 0 10px gray;}
+input{padding:10px;font-size:18px;width:120px;}
+</style>
+</head>
+
+<body>
+
+<header>📚 Math4Kids – Ndihmë për Mendjen e Vogël</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('c2')">Klasa 2</button>
+<button onclick="show('c3')">Klasa 3</button>
+<button onclick="show('c4')">Klasa 4</button>
+<button onclick="show('c5')">Klasa 5</button>
+<button onclick="show('c6')">Klasa 6</button>
+<button onclick="show('stats')">Statistika</button>
+<button onclick="show('about')">Rreth</button>
+</nav>
+
+<div id="home" class="section active">
+<h2>Mirë se erdhe 👋</h2>
+<p>Zgjidh klasën dhe luaj matematikë 🎮</p>
+</div>
+
+<!-- CLASS TEMPLATE -->
+<div id="c2" class="section"><h2>Klasa 2 🍎</h2><div class="card"><p id="q2"></p><input id="a2"><br><button onclick="check(2)">Kontrollo</button><p id="r2"></p></div></div>
+<div id="c3" class="section"><h2>Klasa 3 ✖️</h2><div class="card"><p id="q3"></p><input id="a3"><br><button onclick="check(3)">Kontrollo</button><p id="r3"></p></div></div>
+<div id="c4" class="section"><h2>Klasa 4 📙</h2><div class="card"><p id="q4"></p><input id="a4"><br><button onclick="check(4)">Kontrollo</button><button onclick="hint(4)">Hint</button><p id="r4"></p></div></div>
+<div id="c5" class="section"><h2>Klasa 5 📊</h2><div class="card"><p id="q5"></p><input id="a5"><br><button onclick="check(5)">Kontrollo</button><button onclick="hint(5)">Hint</button><p id="r5"></p></div></div>
+<div id="c6" class="section"><h2>Klasa 6 📐</h2><div class="card"><p id="q6"></p><input id="a6"><br><button onclick="check(6)">Kontrollo</button><button onclick="hint(6)">Hint</button><p id="r6"></p></div></div>
+
+<div id="stats" class="section">
+<h2>📊 Statistika</h2>
+<p>Pikë: <span id="points">0</span></p>
+<p>Coins: <span id="coins">0</span></p>
+<p>Niveli: <span id="level">1</span></p>
+</div>
+
+<div id="about" class="section">
+<h2>📘 Rreth Projektit</h2>
+<p>Ky projekt ndihmon nxënësit e klasave 2–6 në matematikë dhe promovon vullnetarizmin.</p>
+<p>Matematika bëhet më e thjeshtë përmes lojërave edukative.</p>
+
+<h3>Qëllimi</h3>
+<ul>
+<li>Të përmirësojmë mësimin e matematikës</li>
+<li>Të ndihmojmë nxënësit me vështirësi</li>
+<li>Të përdorim teknologjinë për edukim</li>
+</ul>
+
+<h3>Siguria</h3>
+<p>Nxënësit janë nën mbikëqyrje dhe respektohen rregullat.</p>
+</div>
+
+</div>
+
+<script>
+
+let points=0, coins=0, level=1;
+let answers={};
+
+function show(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+
+function update(){
+document.getElementById("points").innerText=points;
+document.getElementById("coins").innerText=coins;
+document.getElementById("level").innerText=level;
+}
+
+// GENERATORI I USHTRIMEVE
+function generate(c){
+
+let q="",ans=0,type=rand(1,4);
+
+// KLASA 2
+if(c==2){
+if(type==1){let a=rand(10,50),b=rand(1,20);q=`${a}+${b}`;ans=a+b;}
+if(type==2){let a=rand(30,80),b=rand(1,20);q=`${a}-${b}`;ans=a-b;}
+if(type==3){let a=rand(1,20);q=`Ana ka ${a} mollë dhe merr edhe 5. Sa ka?`;ans=a+5;}
+if(type==4){let a=rand(20,40);q=`Në klasë janë ${a} nxënës dhe 6 mungojnë. Sa janë?`;ans=a-6;}
+}
+
+// KLASA 3
+if(c==3){
+if(type==1){let a=rand(2,9),b=rand(2,9);q=`${a}×${b}`;ans=a*b;}
+if(type==2){let a=rand(20,60),b=rand(2,10);q=`${a*b}÷${a}`;ans=b;}
+if(type==3){let a=rand(1,10);q=`Sa cm janë ${a} m?`;ans=a*100;}
+if(type==4){let a=rand(2,6);q=`Sa lapsa janë në ${a} kuti me 5 lapsa secila?`;ans=a*5;}
+}
+
+// KLASA 4
+if(c==4){
+if(type==1){let a=rand(200,500),b=rand(100,300);q=`${a}+${b}`;ans=a+b;}
+if(type==2){let a=rand(400,900),b=rand(100,300);q=`${a}-${b}`;ans=a-b;}
+if(type==3){let a=rand(1,4);q=`Sa është ${a}/4 e numrit 20?`;ans=20*(a/4);}
+if(type==4){let a=rand(100,500);q=`Një libër kushton ${a} lekë. Sa kushtojnë 3 libra?`;ans=a*3;}
+}
+
+// KLASA 5
+if(c==5){
+if(type==1){q=`45 + 6 × 3`;ans=45+6*3;}
+if(type==2){q=`(20 + 15) ÷ 5`;ans=(20+15)/5;}
+if(type==3){q=`0.5 + 0.75`;ans=1.25;}
+if(type==4){let a=rand(100,300);q=`Depo ka ${a} kg miell dhe shet 75 kg. Sa mbetet?`;ans=a-75;}
+}
+
+// KLASA 6
+if(c==6){
+if(type==1){q=`5 - 9`;ans=-4;}
+if(type==2){q=`-3 + 7`;ans=4;}
+if(type==3){q=`20% e 150`;ans=30;}
+if(type==4){let l=rand(5,10),w=rand(3,6);q=`Sipërfaqja e drejtkëndëshit ${l}x${w}`;ans=l*w;}
+}
+
+document.getElementById("q"+c).innerHTML=q;
+answers[c]=ans;
+}
+
+[2,3,4,5,6].forEach(generate);
+
+// CHECK
+function check(c){
+let v=parseFloat(document.getElementById("a"+c).value);
+
+if(v==answers[c]){
+points+=10*c;
+coins+=2*c;
+document.getElementById("r"+c).innerHTML="👏 Saktë!";
+}else{
+coins-=2;
+document.getElementById("r"+c).innerHTML="❌ Gabim!";
+}
+
+if(points>level*100) level++;
+
+update();
+generate(c);
+}
+
+// HINT
+function hint(c){
+if(coins<2){document.getElementById("r"+c).innerHTML="S'ke coins";return;}
+coins-=2;
+document.getElementById("r"+c).innerHTML="💡 Mendo hap pas hapi!";
+update();
+}
+
+</script>
+
+</body>
+</html>
